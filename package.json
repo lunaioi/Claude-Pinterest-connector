@@ -1,0 +1,25 @@
+{
+	"name": "luna-pin-helper",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Remote MCP server that lets Claude create boards and pins on your own account.",
+	"scripts": {
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy",
+		"type-check": "tsc --noEmit",
+		"test": "node test/e2e.mjs",
+		"cf-typegen": "wrangler types --strict-vars=false"
+	},
+	"dependencies": {
+		"@cloudflare/workers-oauth-provider": "^1.5.0",
+		"@modelcontextprotocol/server": "2.3.1",
+		"agents": "^0.29.0",
+		"hono": "^4.12.27",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20260628.1",
+		"typescript": "6.0.3",
+		"wrangler": "^4.105.0"
+	}
+}

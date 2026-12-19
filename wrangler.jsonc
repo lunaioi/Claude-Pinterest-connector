@@ -1,0 +1,44 @@
+/**
+ * Cloudflare settings for LUNA Pin Helper.
+ * Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+ *
+ * Secrets are NOT stored here (this file is public on GitHub). Add them in the
+ * Cloudflare dashboard (Worker → Settings → Variables and Secrets), as type "Secret":
+ *   PINTEREST_APP_ID, PINTEREST_APP_SECRET, COOKIE_ENCRYPTION_KEY, ALLOWED_PINTEREST_USERS
+ * (They are listed in src/env.d.ts so TypeScript knows about them.)
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Becomes https://luna-pin-helper.<your-subdomain>.workers.dev
+	// (Keep the word "Pinterest" out of names and links: Pinterest's forms reject it.)
+	"name": "luna-pin-helper",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-12-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		// Where boards and pins are created. Leave empty for the real Pinterest.
+		// Set to "https://api-sandbox.pinterest.com/v5" to use Pinterest's test sandbox.
+		"PINTEREST_API_BASE": "",
+		// Leave these empty. They only exist for local testing.
+		"PINTEREST_OAUTH_API_BASE": "",
+		"PINTEREST_AUTHORIZE_URL": "",
+		"MCP_RESOURCE": ""
+	},
+	// Encrypted storage for sign-in data. No id needed: Cloudflare creates it
+	// automatically on the first deploy.
+	"kv_namespaces": [
+		{
+			"binding": "OAUTH_KV"
+		}
+	],
+	// Logo and privacy policy pages.
+	"assets": {
+		"directory": "./public"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"dev": {
+		"port": 8788
+	}
+}

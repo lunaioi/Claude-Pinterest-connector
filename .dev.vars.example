@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local testing only. .dev.vars is ignored by git.
+PINTEREST_APP_ID=your-app-id
+PINTEREST_APP_SECRET=your-app-secret
+COOKIE_ENCRYPTION_KEY=any-long-random-string
+ALLOWED_PINTEREST_USERS=your-pinterest-username
